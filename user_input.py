@@ -40,10 +40,14 @@ def get_move(board, player_name, mark):
             f"→ Enter cell [1-9]: "
         )
 
-        # Allow quitting mid-game
-        if raw.lower() in ("q", "quit", "exit"):
+        # Allow quitting or undoing
+        choice = raw.lower()
+        if choice in ("q", "quit", "exit"):
             print(f"\n  {Color.YELLOW}Game abandoned. Goodbye!{Color.RESET}\n")
             sys.exit(0)
+        
+        if choice in ("u", "undo"):
+            return "undo"
 
         # Validate range
         if raw.isdigit() and 1 <= int(raw) <= 9:
